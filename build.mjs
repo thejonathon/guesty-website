@@ -1,5 +1,6 @@
 import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { build as esbuild } from "esbuild";
 import sharp from "sharp";
 import { generated, photos, site } from "./src/content.mjs";
 import { renderPages } from "./src/templates.mjs";
@@ -22,7 +23,17 @@ for (const page of generatedPages) {
 }
 
 await copyFile("src/styles.css", join(out, "assets", "styles.css"));
-await copyFile("src/main.js", join(out, "assets", "main.js"));
+
+// Bundle main.js with esbuild to include @vercel/analytics
+await esbuild({
+  entryPoints: ["src/main.js"],
+  bundle: true,
+  format: "esm",
+  target: "es2020",
+  minify: true,
+  outfile: join(out, "assets", "main.js"),
+});
+
 await copyFile("src/ocean.js", join(out, "assets", "ocean.js"));
 await copyFile("node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2", join(out, "assets", "fonts", "fraunces.woff2"));
 await copyFile("node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2", join(out, "assets", "fonts", "fraunces-italic.woff2"));
