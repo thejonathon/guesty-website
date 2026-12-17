@@ -1,6 +1,14 @@
 import { pages, photos, site } from "./content.mjs";
 const photo = Object.fromEntries(photos.map((p) => [p.id, p]));
-const navRoutes = [pages.home, pages.stay, pages.gallery, pages.contact];
+const navRoutes = [
+  [pages.home, "Home"],
+  [pages.stay, "Stay"],
+  [pages.gallery, "Gallery"],
+  [pages.location, "The Area"],
+  [pages.faq, "FAQ"],
+  [pages.contact, "Contact"],
+];
+const vrboUrl = "https://www.vrbo.com/3782024";
 
 function analyticsHeadSnippet({ measurementId = "", enableVercelFallback = false } = {}) {
   const escapedId = measurementId.replace(/[^A-Za-z0-9-]/g, "");
@@ -24,8 +32,7 @@ function analyticsHeadSnippet({ measurementId = "", enableVercelFallback = false
 }
 
 function nav(active) {
-  const links = navRoutes.map((page) => {
-    const label = page.path === "/" ? "Home" : page.path.split("/")[1][0].toUpperCase() + page.path.split("/")[1].slice(1);
+  const links = navRoutes.map(([page, label]) => {
     return `<li><a href="${page.path}"${active === page.path ? ' aria-current="page"' : ""}>${label}</a></li>`;
   }).join("");
   return `<header class="site-header" data-header>
@@ -39,7 +46,7 @@ function picture(p, { className = "", eager = false, sizes = "(max-width: 720px)
   return `<picture${className ? ` class="${className}"` : ""}>
     <source type="image/avif" srcset="/assets/images/${p.id}-480.avif 480w, /assets/images/${p.id}-768.avif 768w, /assets/images/${p.id}-1200.avif 1200w" sizes="${sizes}">
     <source type="image/webp" srcset="/assets/images/${p.id}-480.webp 480w, /assets/images/${p.id}-768.webp 768w, /assets/images/${p.id}-1200.webp 1200w" sizes="${sizes}">
-    <img src="/assets/images/${p.id}-1200.jpg" srcset="/assets/images/${p.id}-480.jpg 480w, /assets/images/${p.id}-768.jpg 768w, /assets/images/${p.id}-1200.jpg 1200w" sizes="${sizes}" width="1200" height="900" alt="${p.alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+    <img src="/assets/images/${p.id}-1200.jpg" srcset="/assets/images/${p.id}-480.jpg 480w, /assets/images/${p.id}-768.jpg 768w, /assets/images/${p.id}-1200.jpg 1200w" sizes="${sizes}" width="1200" height="800" alt="${p.alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
   </picture>`;
 }
 
@@ -92,7 +99,7 @@ function home() {
   return `<main id="main" tabindex="-1">
     <section class="sea-hero" id="page-intro">
       <p class="eyebrow">${page.eyebrow}</p>
-      <h1><span class="hero-line"><span>Come home to</span></span><span class="hero-line"><span>the <em>slower side</em></span></span><span class="hero-line"><span>of the coast.</span></span></h1>
+      <h1><span class="hero-line"><span>Come home to</span></span><span class="hero-line"><span>the <em>slower side</em></span></span><span class="hero-line"><span>of Charleston.</span></span></h1>
       <p class="lede">${page.intro}</p>
       <div class="actions"><a class="button" href="#booking" data-analytics-event="booking_cta_click" data-analytics-label="hero_book" data-analytics-location="home_hero">Book</a><a class="button button-outline" href="/stay/">Step inside</a></div>
       <p class="scroll-cue" aria-hidden="true">Descend</p>
@@ -119,7 +126,7 @@ function home() {
           <p>A fire pit, a grill patio with its own television, an outdoor shower for sandy feet, and a long lawn under mature trees. The best room in the house isn’t in the house.</p><a class="text-link" href="/gallery/">See the outdoors <span aria-hidden="true">→</span></a>
         </div>
       </section>
-      <section class="location-teaser reveal"><p class="eyebrow">Plan the days</p><h2>Keep Charleston at the center of the story.</h2><p>We protect the home’s exact location while giving you a thoughtful starting point for the wider Charleston area.</p><a class="button button-outline" href="/stay/">Explore the stay</a></section>
+      <section class="location-teaser reveal"><p class="eyebrow">Plan the days</p><h2>Keep Charleston at the center of the story.</h2><p>We protect the home’s exact location while giving you a thoughtful starting point for the wider Charleston area.</p><a class="button button-outline" href="/location/">Explore James Island</a></section>
     </div>
   </main>`;
 }
@@ -130,7 +137,7 @@ function stay() {
     <section class="room-story reveal"><div>${picture(photo["living-overview"], { eager: true, sizes: "(max-width: 800px) 94vw, 55vw" })}</div><article><p class="eyebrow">Gather</p><h2>An open place to reconnect.</h2><p>The photographed living area brings seating, television, and an indoor bar into one shared setting.</p></article></section>
     <section class="room-story room-story-reverse reveal"><div>${picture(photo["kitchen-range"], { sizes: "(max-width: 800px) 94vw, 55vw" })}</div><article><p class="eyebrow">Cook</p><h2>The kitchen stays close to the conversation.</h2><p>A stainless range, breakfast bar seating, and a coffee station anchor the open kitchen. Full amenity details remain available during booking.</p></article></section>
     <section class="room-story reveal"><div>${picture(photo["dining-room"], { sizes: "(max-width: 800px) 94vw, 55vw" })}</div><article><p class="eyebrow">Dine</p><h2>Six chairs and no hurry.</h2><p>The dining room seats six around an oval table, a short carry from the kitchen.</p></article></section>
-    <section class="bedroom-section reveal"><div class="section-heading"><div><p class="eyebrow">Rest</p><h2>Three photographed sleeping spaces.</h2></div><p>Bed sizes and occupancy are confirmed during the Guesty booking journey.</p></div><div class="bedroom-grid">${[photo["bright-bedroom"], photo["two-beds"], photo["large-bed"]].map((p) => `<figure>${picture(p)}<figcaption>${p.caption}</figcaption></figure>`).join("")}</div></section>
+    <section class="bedroom-section reveal"><div class="section-heading"><div><p class="eyebrow">Rest</p><h2>Three photographed sleeping spaces.</h2></div><p>One king, one queen and two twin beds across three bedrooms, for up to six guests. Guesty confirms the details for your dates when you book.</p></div><div class="bedroom-grid">${[photo["bright-bedroom"], photo["two-beds"], photo["large-bed"]].map((p) => `<figure>${picture(p)}<figcaption>${p.caption}</figcaption></figure>`).join("")}</div></section>
     <section class="bedroom-section reveal"><div class="section-heading"><div><p class="eyebrow">Bathe</p><h2>Two bright baths, one outdoor rinse.</h2></div></div><div class="bedroom-grid">${[photo["bath-aqua"], photo["bath-yellow"], photo["outdoor-shower"]].map((p) => `<figure>${picture(p)}<figcaption>${p.caption}</figcaption></figure>`).join("")}</div></section>
     ${bookingBand("booking")}
   </main>`;
@@ -154,8 +161,12 @@ function faq() {
     ["How do I check availability?", `Use the booking section on this site or continue to <a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="faq_booking" data-analytics-location="faq">Guesty</a> for current dates.`],
     ["Where will I see pricing?", "Guesty shows current pricing during the date and guest search."],
     ["Where can I review reservation terms?", `Review the <a href="${site.bookingUrl}/terms" data-analytics-event="booking_cta_click" data-analytics-label="faq_terms" data-analytics-location="faq">current Guesty terms</a> during your booking journey.`],
+    ["How many guests does the home sleep?", "Up to six. There are three bedrooms with one king, one queen and two twin beds, plus two bathrooms."],
+    ["Are dogs allowed?", "Yes, one dog under 20 lb. A pet fee applies, and Guesty shows the current pet policy and fee before you book."],
+    ["Where is the home?", "On James Island, near Charleston and Folly Beach, South Carolina."],
     ["Why is the exact address not shown here?", "The public site protects the property’s precise location. Confirmed arrival information is shared through the reservation process."],
     ["Are the photographs real?", "Yes. Every property photograph on this site is a real image of Central Island Home. The only AI-generated imagery is the decorative ocean water and sand textures — and those are labeled in the maker's guide."],
+    ["Where can I read guest reviews?", `Guest reviews are on our <a href="${vrboUrl}" rel="noopener">Vrbo listing</a>.`],
     ["How can I ask another question?", `Email <a href="mailto:${site.email}">${site.email}</a> or use the contact details provided by Guesty.`],
   ];
   return `<main id="main" tabindex="-1">${intro(page)}<section class="faq-layout reveal"><div><p class="eyebrow">Useful details</p><h2>Verified guidance, without guesswork.</h2></div><div class="faq-list">${faqs.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}</div></section>${bookingBand("booking")}</main>`;
@@ -220,8 +231,35 @@ gl_FragColor = vec4(col, alpha);</code></pre>
   ${bookingBand("booking")}</main>`;
 }
 
-function schema() {
-  return JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.domain, description: pages.home.description });
+function schema(page) {
+  const website = { "@type": "WebSite", "@id": `${site.domain}/#website`, name: site.name, url: `${site.domain}/` };
+  const lodgingRef = { "@id": `${site.domain}/#lodging` };
+  const lodging = {
+    "@type": "LodgingBusiness",
+    "@id": lodgingRef["@id"],
+    name: site.name,
+    url: `${site.domain}/`,
+    description: "A dog-friendly 3-bedroom, 2-bath vacation rental on James Island, near Charleston and Folly Beach, South Carolina. Sleeps 6.",
+    image: ["kitchen-living", "living-overview", "backyard-wide"].map((id) => `${site.domain}/assets/images/${id}-1200.jpg`),
+    address: { "@type": "PostalAddress", addressLocality: "Charleston", addressRegion: "SC", addressCountry: "US" },
+    petsAllowed: true,
+    amenityFeature: ["Wi-Fi", "Air conditioning", "Washer", "Full kitchen", "Coffee maker", "Smart TVs", "Barbecue grill", "Fire pit", "Outdoor shower"]
+      .map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+    containsPlace: {
+      "@type": "House",
+      name: `${site.name} (entire home)`,
+      numberOfBedrooms: 3,
+      numberOfBathroomsTotal: 2,
+      occupancy: { "@type": "QuantitativeValue", maxValue: 6 },
+      petsAllowed: true,
+    },
+    sameAs: [vrboUrl],
+    potentialAction: { "@type": "ReserveAction", target: site.bookingUrl },
+  };
+  const graph = page.path === "/"
+    ? [website, lodging]
+    : [website, { "@type": "WebPage", "@id": `${site.domain}${page.path}#webpage`, url: `${site.domain}${page.path}`, name: page.title, description: page.description, isPartOf: { "@id": website["@id"] }, about: lodgingRef }];
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
 function contactSection() {
@@ -279,8 +317,7 @@ function contact() {
 function shell(page, active, body, { sea = true, analytics = {} } = {}) {
   const analyticsHead = analyticsHeadSnippet(analytics);
   const oceanScripts = `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script type="module" src="/assets/ocean.js"></script>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b7c96"><title>${page.title}</title><meta name="description" content="${page.description}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site.domain}${page.path}"><meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${page.title}"><meta property="og:description" content="${page.description}"><meta property="og:url" content="${site.domain}${page.path}"><meta property="og:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/styles.css">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500;600&family=Playfair+Display&family=Roboto+Mono&display=swap" rel="stylesheet"><link rel="expect" href="#page-intro" blocking="render"><script type="application/ld+json">${schema()}</script>${analyticsHead}<script type="module" src="/assets/main.js"></script>${oceanScripts}</head><body class="page-sea"><a class="skip-link" href="#main">Skip to main content</a><div class="sea-stage" aria-hidden="true"><div class="seafloor"></div><div class="light-sweep"></div><canvas id="sea-canvas"></canvas><div class="depth-veil"></div></div>${nav(active)}${body}<footer><a class="brand footer-brand" href="/"><span>Central Island</span><em>Home</em></a><p>A real-property coastal stay, with booking details provided by Guesty.</p><div><a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="footer_booking" data-analytics-location="footer">Guesty booking</a><a href="/contact/">Contact us</a><a href="mailto:${site.email}">Email</a></div></footer></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b7c96"><title>${page.title}</title><meta name="description" content="${page.description}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site.domain}${page.path}"><meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${page.title}"><meta property="og:description" content="${page.description}"><meta property="og:url" content="${site.domain}${page.path}"><meta property="og:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="798"><meta property="og:image:alt" content="${photo["kitchen-living"].alt}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${page.title}"><meta name="twitter:description" content="${page.description}"><meta name="twitter:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/styles.css"><link rel="expect" href="#page-intro" blocking="render"><script type="application/ld+json">${schema(page)}</script>${analyticsHead}<script type="module" src="/assets/main.js"></script>${oceanScripts}</head><body class="page-sea"><a class="skip-link" href="#main">Skip to main content</a><div class="sea-stage" aria-hidden="true"><div class="seafloor"></div><div class="light-sweep"></div><canvas id="sea-canvas"></canvas><div class="depth-veil"></div></div>${nav(active)}${body}<footer><a class="brand footer-brand" href="/"><span>Central Island</span><em>Home</em></a><p>A real-property coastal stay, with booking details provided by Guesty.</p><div><a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="footer_booking" data-analytics-location="footer">Guesty booking</a><a href="/contact/">Contact us</a><a href="mailto:${site.email}">Email</a></div></footer></body></html>`;
 }
 
 export function renderPages(analytics = {}) {
