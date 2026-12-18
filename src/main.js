@@ -1,3 +1,8 @@
+import { inject } from "@vercel/analytics";
+
+// Initialize Vercel Web Analytics
+inject();
+
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const trackAnalyticsEvent = (name, params = {}) => {
