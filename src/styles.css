@@ -328,7 +328,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   inset: 0;
   pointer-events: none;
   font-size: 120px;
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   fill: var(--coral);
   opacity: 0.12;
 }
@@ -527,6 +527,10 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .coastal-field article p { color: rgb(242 255 251 / 0.9); }
 .coastal-field span { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; color: var(--aqua); }
 
+.guide-links { width: min(1160px, 100%); margin: 0 auto clamp(3rem, 7vh, 5rem); color: var(--foam); }
+.guide-links ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.guide-links h2 { color: var(--foam); }
+.coastal-field article p a { color: #c9f8f1; }
 .location-quote { text-align: center; margin: 0 auto clamp(3rem, 7vh, 5rem); max-width: 800px; }
 .location-quote p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.3rem); color: var(--foam); margin-inline: auto; }
 .location-quote span { font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aqua); }

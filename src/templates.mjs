@@ -1,4 +1,4 @@
-import { pages, photos, site } from "./content.mjs";
+import { areaGuides, pages, photos, site } from "./content.mjs";
 const photo = Object.fromEntries(photos.map((p) => [p.id, p]));
 const navRoutes = [
   [pages.home, "Home"],
@@ -9,6 +9,22 @@ const navRoutes = [
   [pages.contact, "Contact"],
 ];
 const vrboUrl = "https://www.vrbo.com/3782024";
+const guideKeys = ["thingsToDo", "follyBeach", "petFriendly", "remoteWork"];
+const guideLabels = { thingsToDo: "Things to do on James Island", follyBeach: "Folly Beach guide", petFriendly: "Charleston with your dog", remoteWork: "Working from James Island" };
+export const indexedPages = Object.values(pages).filter((p) => p.path !== "/guide/");
+
+function guideLinks(exclude = "") {
+  return `<section class="guide-links reveal" aria-labelledby="guide-links-title"><p class="eyebrow">Area guides</p><h2 id="guide-links-title">Plan the rest of the trip.</h2><ul>${guideKeys.filter((k) => k !== exclude).map((k) => `<li><a class="text-link" href="${pages[k].path}">${guideLabels[k]} <span aria-hidden="true">→</span></a></li>`).join("")}</ul></section>`;
+}
+
+function cards(items, label) {
+  return `<section class="coastal-field reveal" aria-label="${label}">${items.map(([h, p], i) => `<article><span>${String(i + 1).padStart(2, "0")}</span><h2>${h}</h2><p>${p}</p></article>`).join("")}</section>`;
+}
+
+function areaGuide(key) {
+  const page = pages[key];
+  return `<main id="main" tabindex="-1">${intro(page)}${cards(areaGuides[key], page.heading)}${guideLinks(key)}${bookingBand("booking")}</main>`;
+}
 
 function analyticsHeadSnippet({ measurementId = "", enableVercelFallback = false } = {}) {
   const escapedId = measurementId.replace(/[^A-Za-z0-9-]/g, "");
@@ -68,6 +84,7 @@ function bookingBand(id = "booking", { glass = true } = {}) {
           </div>
           <a class="button button-coral" href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="booking_band_direct" data-analytics-location="booking_band">Check Live Calendar on Guesty →</a>
         </div>
+        <p class="booking-fallback">Read guest reviews on our <a href="${vrboUrl}" rel="noopener">Vrbo listing</a>.</p>
         <p class="booking-fallback">Prefer a full page? <a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="booking_band_fallback" data-analytics-location="booking_band">Open the property calendar on Guesty</a>.</p>
         <noscript><p><a class="button button-coral" href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="booking_band_fallback_noscript" data-analytics-location="booking_band">Check availability on Guesty</a></p></noscript>
       </div>
@@ -150,8 +167,17 @@ function gallery() {
 
 function location() {
   const page = pages.location;
+  const notes = [
+    ["Where you are", "On James Island, between downtown Charleston and Folly Beach. The exact address and arrival details come with your confirmed booking."],
+    ["Beach days", `Folly Beach, the pier and the best view of the Morris Island Lighthouse. Read the <a href="${pages.follyBeach.path}">Folly Beach guide</a>, then rinse off in the outdoor shower back at the house.`],
+    ["Outdoors close by", `James Island County Park has trails, kayaks, a climbing wall, a seasonal waterpark and a dog park. More in <a href="${pages.thingsToDo.path}">things to do on James Island</a>.`],
+    ["History", "McLeod Plantation Historic Site and Fort Johnson, where the signal shot for the bombardment of Fort Sumter was fired in 1861, are both on James Island."],
+    ["Into town", "Downtown Charleston is the other direction from the beach, for dinner, walking tours and the harbor."],
+    ["With your dog", `One dog under 20 lb is welcome. See <a href="${pages.petFriendly.path}">Charleston with your dog</a> for dog parks and beach rules.`],
+  ];
   return `<main id="main" tabindex="-1">${intro(page)}
-    <section class="coastal-field reveal" aria-label="Charleston-area planning notes"><article><span>01</span><h2>Build around the pace you want.</h2><p>Use confirmed booking information as the source for arrival details. Keep the rest of the itinerary as open or as full as the trip requires.</p></article><article><span>02</span><h2>Ask before assuming.</h2><p>Travel times, access details, and the exact address are intentionally not estimated on this site.</p></article><article><span>03</span><h2>Let Guesty hold the particulars.</h2><p>Your confirmed reservation is the dependable place for property-specific logistics and current terms.</p></article></section>
+    ${cards(notes, "James Island neighborhood guide")}
+    ${guideLinks()}
     <section class="location-quote reveal"><p>“Create memories today to last a lifetime.”</p><span>— Current Guesty booking page</span></section>${bookingBand("booking")}</main>`;
 }
 
@@ -316,8 +342,8 @@ function contact() {
 
 function shell(page, active, body, { sea = true, analytics = {} } = {}) {
   const analyticsHead = analyticsHeadSnippet(analytics);
-  const oceanScripts = `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script type="module" src="/assets/ocean.js"></script>`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b7c96"><title>${page.title}</title><meta name="description" content="${page.description}"><meta name="robots" content="index,follow"><link rel="canonical" href="${site.domain}${page.path}"><meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${page.title}"><meta property="og:description" content="${page.description}"><meta property="og:url" content="${site.domain}${page.path}"><meta property="og:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="798"><meta property="og:image:alt" content="${photo["kitchen-living"].alt}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${page.title}"><meta name="twitter:description" content="${page.description}"><meta name="twitter:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/styles.css"><link rel="expect" href="#page-intro" blocking="render"><script type="application/ld+json">${schema(page)}</script>${analyticsHead}<script type="module" src="/assets/main.js"></script>${oceanScripts}</head><body class="page-sea"><a class="skip-link" href="#main">Skip to main content</a><div class="sea-stage" aria-hidden="true"><div class="seafloor"></div><div class="light-sweep"></div><canvas id="sea-canvas"></canvas><div class="depth-veil"></div></div>${nav(active)}${body}<footer><a class="brand footer-brand" href="/"><span>Central Island</span><em>Home</em></a><p>A real-property coastal stay, with booking details provided by Guesty.</p><div><a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="footer_booking" data-analytics-location="footer">Guesty booking</a><a href="/contact/">Contact us</a><a href="mailto:${site.email}">Email</a></div></footer></body></html>`;
+  const oceanScripts = `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script type="module">const c=navigator.connection;if((c&&(c.saveData||/2g/.test(c.effectiveType||"")))||(navigator.deviceMemory&&navigator.deviceMemory<=2)){document.documentElement.classList.add("no-webgl")}else{import("/assets/ocean.js")}</script>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b7c96"><title>${page.title}</title><meta name="description" content="${page.description}"><meta name="robots" content="${page.path === "/guide/" ? "noindex,follow" : "index,follow"}"><link rel="canonical" href="${site.domain}${page.path}"><meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}"><meta property="og:title" content="${page.title}"><meta property="og:description" content="${page.description}"><meta property="og:url" content="${site.domain}${page.path}"><meta property="og:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="798"><meta property="og:image:alt" content="${photo["kitchen-living"].alt}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${page.title}"><meta name="twitter:description" content="${page.description}"><meta name="twitter:image" content="${site.domain}/assets/images/kitchen-living-1200.jpg"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/styles.css"><link rel="expect" href="#page-intro" blocking="render"><script type="application/ld+json">${schema(page)}</script>${analyticsHead}<script type="module" src="/assets/main.js"></script>${oceanScripts}</head><body class="page-sea"><a class="skip-link" href="#main">Skip to main content</a><div class="sea-stage" aria-hidden="true"><div class="seafloor"></div><div class="light-sweep"></div><canvas id="sea-canvas"></canvas><div class="depth-veil"></div></div>${nav(active)}${body}<footer><a class="brand footer-brand" href="/"><span>Central Island</span><em>Home</em></a><p>A real-property coastal stay, with booking details provided by Guesty.</p><div><a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="footer_booking" data-analytics-location="footer">Guesty booking</a><a href="/location/">The area</a><a href="/contact/">Contact us</a><a href="mailto:${site.email}">Email</a></div></footer></body></html>`;
 }
 
 export function renderPages(analytics = {}) {
@@ -329,5 +355,6 @@ export function renderPages(analytics = {}) {
     { path: "faq/index.html", html: shell(pages.faq, "/faq/", faq(), { sea: true, analytics }) },
     { path: "guide/index.html", html: shell(pages.guide, "/guide/", guide(), { sea: true, analytics }) },
     { path: "contact/index.html", html: shell(pages.contact, "/contact/", contact(), { sea: true, analytics }) },
+    ...guideKeys.map((k) => ({ path: `${pages[k].path.slice(1)}index.html`, html: shell(pages[k], pages[k].path, areaGuide(k), { sea: true, analytics }) })),
   ];
 }
