@@ -27,3 +27,8 @@
 - Never commit `dist/`, `.env*`, `.vercel/`, `.claude/settings.local.json`, or personal local files.
 - Keep live checks against `https://centralislandhome.com` and `https://jtaylormade.guestybookings.com` strictly read-only — never submit booking forms or modify live Guesty data.
 - Use `/site-audit` (`.claude/commands/site-audit.md`) for recurring health and handoff audits.
+
+### Cross-Agent Handoff (Antigravity ↔ Claude Code)
+- **Start:** Read `docs/HANDOFF.md`, run `git fetch origin && git log -n 5 --oneline`, and check open PRs (`gh pr list --state open`) so you see work from Antigravity, local Claude Code, Claude Code Cloud (`Central Island Home`), and Claude Duet (`#centralislandhomecom`). If running locally, also read `D:\Development\_context\HANDOFF.md` (`/mnt/d/Development/_context/HANDOFF.md`).
+- **End:** Prepend a short, verified entry (newest first: date, agent, branch/PR, what changed, what's left, next agent) to `docs/HANDOFF.md` on your feature branch / PR description. If running locally, also append to `D:\Development\_context\HANDOFF.md`.
+- **Hygiene:** Never write secrets, API keys, tokens, `.env*` values, or personal local files into `docs/HANDOFF.md`.
