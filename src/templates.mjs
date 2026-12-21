@@ -186,7 +186,7 @@ function faq() {
   const faqs = [
     ["How do I check availability?", `Use the booking section on this site or continue to <a href="${site.bookingUrl}" data-analytics-event="booking_cta_click" data-analytics-label="faq_booking" data-analytics-location="faq">Guesty</a> for current dates.`],
     ["Where will I see pricing?", "Guesty shows current pricing during the date and guest search."],
-    ["Where can I review reservation terms?", `Review the <a href="${site.bookingUrl}/terms" data-analytics-event="booking_cta_click" data-analytics-label="faq_terms" data-analytics-location="faq">current Guesty terms</a> during your booking journey.`],
+    ["Where can I review reservation terms?", `Review the <a href="https://${site.guestySiteUrl}/en/terms" data-analytics-event="booking_cta_click" data-analytics-label="faq_terms" data-analytics-location="faq">current Guesty terms</a> during your booking journey.`],
     ["How many guests does the home sleep?", "Up to six. There are three bedrooms with one king, one queen and two twin beds, plus two bathrooms."],
     ["Are dogs allowed?", "Yes, one dog under 20 lb. A pet fee applies, and Guesty shows the current pet policy and fee before you book."],
     ["Where is the home?", "On James Island, near Charleston and Folly Beach, South Carolina."],
@@ -228,7 +228,11 @@ gl_FragColor = vec4(col, alpha);</code></pre>
     </section>
     <section class="reveal">
       <h2>3 · The calendar beneath the surface</h2>
-      <p>The Guesty search widget and full booking calendar sit in a glass panel (<code>backdrop-filter: blur(20px) saturate(1.5)</code>) over the living water. Both are lazy: an <code>IntersectionObserver</code> injects Guesty’s script only when the panel approaches the viewport, and the calendar iframe gets its <code>src</code> the same way. If either fails, a plain link to the booking page remains — availability and pricing always setupScrollReveal();</section>
+      <p>The Guesty search widget and full booking calendar sit in a glass panel (<code>backdrop-filter: blur(20px) saturate(1.5)</code>) over the living water. Both are lazy: an <code>IntersectionObserver</code> injects Guesty’s script only when the panel approaches the viewport, and the calendar iframe gets its <code>src</code> the same way. If either fails, a plain link to the booking page remains — availability and pricing always belong to Guesty, never to this site.</p>
+      <pre tabindex="0"><code>new IntersectionObserver((entries) => {
+  if (entries.some((e) => e.isIntersecting)) loadGuesty();
+}, { rootMargin: "600px 0px" }).observe(panel);</code></pre>
+    </section>
     <section class="reveal">
       <h2>4 · Palette &amp; type</h2>
       <p>Eight tokens run the whole site — a water column from abyss to foam, warm sand for the shore, and one coral accent used sparingly:</p>
