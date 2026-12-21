@@ -6,6 +6,7 @@ const navRoutes = [
   [pages.gallery, "Gallery"],
   [pages.location, "The Area"],
   [pages.faq, "FAQ"],
+  [pages.guestbook, "Guestbook"],
   [pages.contact, "Contact"],
 ];
 const vrboUrl = "https://www.vrbo.com/3782024";
@@ -198,6 +199,36 @@ function faq() {
   return `<main id="main" tabindex="-1">${intro(page)}<section class="faq-layout reveal"><div><p class="eyebrow">Useful details</p><h2>Verified guidance, without guesswork.</h2></div><div class="faq-list">${faqs.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}</div></section>${bookingBand("booking")}</main>`;
 }
 
+function guestbook() {
+  const page = pages.guestbook;
+  return `<main id="main" tabindex="-1">${intro(page)}
+    <section class="guestbook-layout" aria-label="Guestbook preview">
+      <form class="guestbook-form" data-guestbook-form>
+        <p class="eyebrow">Add your note</p>
+        <h2>Something worth remembering?</h2>
+        <p class="guestbook-preview-note">Preview only: notes are visible in this browser session and disappear when the page is refreshed. They are not saved or shared.</p>
+        <div class="field">
+          <label for="guestbook-name">Your name</label>
+          <input id="guestbook-name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Name to sign your note">
+        </div>
+        <div class="field">
+          <label for="guestbook-message">Your note</label>
+          <textarea id="guestbook-message" name="message" maxlength="600" required placeholder="A moment from your stay, a hello, or a note for the next guest"></textarea>
+          <p class="guestbook-count" data-guestbook-count aria-live="polite">0 / 600</p>
+        </div>
+        <button class="button button-coral" type="submit">Add to this preview</button>
+        <p class="guestbook-status" data-guestbook-status role="status" aria-live="polite"></p>
+      </form>
+      <section class="guestbook-notes" aria-labelledby="guestbook-notes-title">
+        <p class="eyebrow">Notes from the shore</p>
+        <h2 id="guestbook-notes-title">A page for good memories.</h2>
+        <p class="guestbook-empty" data-guestbook-empty>No notes yet. Leave the first one.</p>
+        <ol class="guestbook-list" data-guestbook-list aria-live="polite" aria-relevant="additions"></ol>
+      </section>
+    </section>
+  </main>`;
+}
+
 function guide() {
   const page = pages.guide;
   const swatches = [["Abyss", "#032f3d"], ["Deep", "#0b7c96"], ["Turquoise", "#1fc4cc"], ["Aqua", "#a9f0e9"], ["Foam", "#f2fffb"], ["Sand", "#f6eedd"], ["Ink", "#06323c"], ["Coral", "#ff6a52"]];
@@ -357,6 +388,7 @@ export function renderPages(analytics = {}) {
     { path: "gallery/index.html", html: shell(pages.gallery, "/gallery/", gallery(), { sea: true, analytics }) },
     { path: "location/index.html", html: shell(pages.location, "/location/", location(), { sea: true, analytics }) },
     { path: "faq/index.html", html: shell(pages.faq, "/faq/", faq(), { sea: true, analytics }) },
+    { path: "guestbook/index.html", html: shell(pages.guestbook, "/guestbook/", guestbook(), { sea: true, analytics }) },
     { path: "guide/index.html", html: shell(pages.guide, "/guide/", guide(), { sea: true, analytics }) },
     { path: "contact/index.html", html: shell(pages.contact, "/contact/", contact(), { sea: true, analytics }) },
     ...guideKeys.map((k) => ({ path: `${pages[k].path.slice(1)}index.html`, html: shell(pages[k], pages[k].path, areaGuide(k), { sea: true, analytics }) })),

@@ -192,6 +192,48 @@ const saveSubmissionToDatabase = (entry) => {
   }
 };
 
+// Guestbook preview: entries stay in memory and are never persisted.
+const guestbookForm = document.querySelector("[data-guestbook-form]");
+if (guestbookForm) {
+  const messageInput = guestbookForm.elements.message;
+  const messageCount = document.querySelector("[data-guestbook-count]");
+  const notesList = document.querySelector("[data-guestbook-list]");
+  const emptyState = document.querySelector("[data-guestbook-empty]");
+  const status = document.querySelector("[data-guestbook-status]");
+
+  messageInput.addEventListener("input", () => {
+    messageCount.textContent = `${messageInput.value.length} / ${messageInput.maxLength}`;
+  });
+
+  guestbookForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!guestbookForm.reportValidity()) return;
+
+    const name = guestbookForm.elements.name.value.trim();
+    const message = messageInput.value.trim();
+    if (!name || !message) return;
+
+    const entry = document.createElement("li");
+    entry.className = "guestbook-entry";
+    const note = document.createElement("p");
+    note.textContent = message;
+    const footer = document.createElement("footer");
+    const signature = document.createElement("strong");
+    signature.textContent = name;
+    const date = document.createElement("time");
+    date.dateTime = new Date().toISOString();
+    date.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date());
+    footer.append(signature, date);
+    entry.append(note, footer);
+    notesList.prepend(entry);
+    emptyState.hidden = true;
+    status.textContent = "Added to this preview. It will disappear when the page is refreshed.";
+    guestbookForm.reset();
+    messageCount.textContent = `0 / ${messageInput.maxLength}`;
+    guestbookForm.elements.name.focus();
+  });
+}
+
 // Contact Form & Security Captcha Handling
 const contactForm = document.getElementById("contact-form");
 if (contactForm) {

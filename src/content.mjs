@@ -77,6 +77,14 @@ export const pages = {
     heading: "A few useful answers before the coast calls.",
     intro: "Availability, pricing, and reservation-specific terms can change. Guesty remains the source of truth throughout booking.",
   },
+  guestbook: {
+    path: "/guestbook/",
+    title: "Guestbook | Central Island Home, James Island",
+    description: "Leave a note in the Central Island Home guestbook and share a favorite moment from your Charleston stay.",
+    eyebrow: "A note from your stay",
+    heading: "Leave a little shoreline behind.",
+    intro: "Share a favorite moment, a kind word, or a note for the next guests. This preview keeps messages only in the current browser session.",
+  },
   guide: {
     path: "/guide/",
     title: "How this site was built | Central Island Home",
