@@ -18,11 +18,14 @@ Thumbs.db
 
 # IDE/Editor
 .vscode/
+*.code-workspace
 
 # Agent/AI config (not needed for deployment)
 .agents/*
 !.agents/environment.json
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/commands/
 model-chat-skill/
 multi-agent-chrome-skill/
 multi-chrome-agent-workspace/
