@@ -28,9 +28,7 @@ Goal: traffic + behavior reporting using free/Google-native tooling with minimal
    - Passed config into `renderPages(analytics)`.
 3. `src/main.js`
    - Added generic click analytics dispatch for elements with `data-analytics-event`.
-   - Added contact form event tracking:
-     - `contact_form_validation_error`
-     - `contact_form_submit`
+   - Tracks the contact page email button as `contact_email_click`.
 
 ## Deployment/config checklist (Codex-ready)
 
@@ -45,8 +43,7 @@ Goal: traffic + behavior reporting using free/Google-native tooling with minimal
    - Realtime: confirm active users + page_view.
    - Configure events:
      - `booking_cta_click` (label carries CTA location/name)
-     - `contact_form_validation_error`
-     - `contact_form_submit`
+     - `contact_email_click`
 5. Configure Search Console (recommended partner for traffic + search visibility):
    - Add site property (domain + URL-prefix as preferred).
    - Verify ownership using DNS/file/HTML method.
@@ -56,7 +53,7 @@ Goal: traffic + behavior reporting using free/Google-native tooling with minimal
    - 5 routes smoke check: `/`, `/stay/`, `/gallery/`, `/location/`, `/faq/`.
    - On each route:
      - click one booking CTA
-     - open contact form, fail captcha once, submit once
+     - on `/contact/`, click the email button
      - confirm events arrive in GA4 real-time within minutes.
 
 ## Decision if GA4 not available
