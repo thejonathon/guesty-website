@@ -8,7 +8,7 @@ What the site must do. Agent working rules are in [AGENTS.md](../AGENTS.md).
 | R1 | Search dates from our site and continue to Guesty to book | In the code. Live check pending (T8) |
 | R2 | Reach Guesty by a plain link if the widget fails | In the code. Live check pending (T8) |
 | R3 | See the same guest limit, beds and pet rules everywhere | Not met (T4) |
-| R4 | Send the host a message that arrives | **Not met** (T1) |
+| R4 | Send the host a message that arrives | Met by the email link on `/contact/` |
 | R5 | Use every page on phone, tablet and desktop, with no serious accessibility failures | Partly checked (T11) |
 
 ## Owner

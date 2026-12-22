@@ -9,9 +9,7 @@ The one prioritized backlog for this project. Last reviewed 2026-12-22 against `
 
 ## P0
 
-| ID | To-do | Owner | Depends on | Why, and the risk of waiting |
-|---|---|---|---|---|
-| T1 | Stop the contact form losing messages | Claude, after Jonathon picks Q1 | Q1 | Submitting shows "submitted successfully", but the message is only stored in the visitor's own browser (`src/main.js`, `saveSubmissionToDatabase`). A test submission on 2026-12-22 sent no network request. Every inquiry sent this way is lost. The `/contact/` intro also claims messages are saved to a "reservations database". |
+None open.
 
 ## P1
 
@@ -42,7 +40,8 @@ The one prioritized backlog for this project. Last reviewed 2026-12-22 against `
 | T19 | Remove unused packages | Claude | T9 | `eslint`, `imagemin`, `lighthouse`, `postcss-preset-env`, `autoprefixer` and the Newsreader font are not used by any script. `npm audit` reports 58 issues, all in development packages. None ship to visitors. |
 | T20 | Add security headers and self-host Three.js | Claude | T9 | `vercel.json` sets no headers, and the ocean loads from a public CDN. |
 | T21 | Decide whether this repository should stay public, and tidy old files | Jonathon, then Claude | Q3 | It contains Guesty admin screenshots, failed-render images and 14 MB of preview artifacts. |
-| T22 | Use or disconnect the Neon database | Jonathon, then Claude | Q1, Q2 | It is connected to the Vercel project, but nothing in the code uses it. Unused credentials are unneeded exposure. |
+| T22 | Use or disconnect the Neon database | Jonathon, then Claude | Q2 | It is connected to the Vercel project, but nothing in the code uses it. Unused credentials are unneeded exposure. |
+| T23 | Fix two display bugs: the bottom of letters is cut off in the Contact page heading on tablet and desktop, and the phone menu cuts off "Contact" | Claude | None | Seen in local screenshots on 2026-12-22. Both were there before the contact form was replaced. |
 
 ## Open pull requests
 
@@ -54,14 +53,17 @@ The one prioritized backlog for this project. Last reviewed 2026-12-22 against `
 
 ## Questions for Jonathon
 
-1. **Q1:** How should contact messages reach you? Blocks T1.
-2. **Q2:** Should the guestbook be a real feature, or come off the menu until it is? Blocks T13.
-3. **Q3:** Does this repository need to be public? Blocks T21.
+1. **Q2:** Should the guestbook be a real feature, or come off the menu until it is? Blocks T13.
+2. **Q3:** Does this repository need to be public? Blocks T21.
 
 ## Suggested order
 
-T1 first. Then T2, T3 and T4 in one Guesty sitting, followed by T7, T5, T6 and T8. Do T9 before the other code work so each later change is checked automatically.
+T2, T3 and T4 in one Guesty sitting, followed by T7, T5, T6 and T8. Do T9 before the other code work so each later change is checked automatically.
 
 ## Done
 
-Nothing yet. Work before 2026-12-22 is in the [handoff log](docs/HANDOFF.md).
+| ID | To-do | Finished |
+|---|---|---|
+| T1 | Stop the contact form losing messages. Replaced with an email button. | 2026-12-22, [PR #12](https://github.com/thejonathon/guesty-website/pull/12), live once merged |
+
+Work before 2026-12-22 is in the [handoff log](docs/HANDOFF.md).

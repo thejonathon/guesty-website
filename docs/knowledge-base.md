@@ -9,7 +9,7 @@ Facts that are easy to get wrong. Checked on 2026-12-22 unless noted.
 | Booking site | `https://jtaylormade.guestybookings.com`, managed by Guesty |
 | Page copy, photo list, contact email | `src/content.mjs` |
 | Page layouts, FAQ and search data | `src/templates.mjs` |
-| Contact form, guestbook, widget loader, tracking | `src/main.js` |
+| Guestbook, gallery, widget loader, tracking | `src/main.js` |
 
 ## Property facts used on the site
 Three bedrooms (one king, one queen, two twin beds), two baths, six guests, one dog under 20 lb with a fee, James Island. Guesty must match (T4).
@@ -19,4 +19,4 @@ Three bedrooms (one king, one queen, two twin beds), two baths, six guests, one 
 - **Analytics.** Vercel's script counts page views. Booking clicks are only sent when `GA_MEASUREMENT_ID` is set at build time.
 - **Cloud sessions cannot open the live site or Guesty.** Use Jonathon's computer for live checks.
 - **The guestbook does not save anything,** by design. The page says so.
-- **`npm run verify` checks page structure only.** It does not test the contact form, widget or live links.
+- **`npm run verify` checks page structure only.** It does not test the widget or live links.
