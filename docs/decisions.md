@@ -1,0 +1,23 @@
+# Decisions
+
+Newest first. Add an entry when a choice would otherwise be questioned again. Entries marked *recorded later* were written on 2026-12-22 from the repository and earlier notes.
+
+## 2026-12-22: Keep one backlog in `TODO.md`
+- **Status:** Proposed, accepted when its PR merges.
+- **Why:** Open items were spread across the handoff log, chats and stale PRs.
+- **Tradeoff:** The file needs updating by hand. GitHub Issues would add reminders and assignment, but every agent already reads the repository.
+
+## 2026-12-21: Use Guesty's search widget, not the Booking Engine API
+- **Status:** Accepted by Jonathon.
+- **Why:** The API costs about $100 a month.
+- **Tradeoff:** Guests search on our site but see results and pay on Guesty's site, so that site's branding matters.
+
+## 2026-12-21: One in-repo handoff log for all agents (PR #11)
+- **Status:** Accepted, *recorded later*.
+- **Why:** Cloud sessions cannot read files on Jonathon's computer.
+- **Tradeoff:** The log is public, so it cannot hold anything private.
+
+## Static site with no backend
+- **Status:** Accepted, *recorded later*. The start date is not known.
+- **Why:** Guesty owns availability, pricing, terms, payment and reservations.
+- **Tradeoff:** Anything that must store or send data, such as the contact form or guestbook, needs an outside service or a change to this decision.
