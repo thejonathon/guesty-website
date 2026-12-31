@@ -15,5 +15,5 @@ Run a read-only IT audit of Central Island Home (`https://centralislandhome.com`
    - Inspect `/en/properties?minOccupancy=1&adults=1`, `/en/properties/6752a56cfde24c00118255ec`, and `/en/terms`.
    - Confirm the `/faq/` reservation terms link resolves to `/en/terms` (no soft 404).
    - Verify the header logo (`Logo of the website | Home`) loads with HTTP 200 and `naturalWidth > 0`.
-   - Flag any broken assets, 404 pages, or fact/policy mismatches (3 bedrooms, 2 baths, sleeps 6, 1 dog under 20 lb, no air mattress) between `centralislandhome.com` and Guesty.
+   - Flag any broken assets, 404 pages, or fact/policy mismatches (3 bedrooms, 2 baths, sleeps 6, up to 2 dogs of any size, no air mattress) between `centralislandhome.com` and Guesty.
 4. **Report:** Output a concise, severity-ordered summary (**P0 Critical**, **P1 High**, **P2 Medium**, **Verified Passing**) split into **Guesty Admin actions** vs **Repository code fixes**.

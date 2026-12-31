@@ -174,7 +174,7 @@ function location() {
     ["Outdoors close by", `James Island County Park has trails, kayaks, a climbing wall, a seasonal waterpark and a dog park. More in <a href="${pages.thingsToDo.path}">things to do on James Island</a>.`],
     ["History", "McLeod Plantation Historic Site and Fort Johnson, where the signal shot for the bombardment of Fort Sumter was fired in 1861, are both on James Island."],
     ["Into town", "Downtown Charleston is the other direction from the beach, for dinner, walking tours and the harbor."],
-    ["With your dog", `One dog under 20 lb is welcome. See <a href="${pages.petFriendly.path}">Charleston with your dog</a> for dog parks and beach rules.`],
+    ["With your dog", `Up to two dogs of any size are welcome. See <a href="${pages.petFriendly.path}">Charleston with your dog</a> for dog parks and beach rules.`],
   ];
   return `<main id="main" tabindex="-1">${intro(page)}
     ${cards(notes, "James Island neighborhood guide")}
@@ -189,7 +189,7 @@ function faq() {
     ["Where will I see pricing?", "Guesty shows current pricing during the date and guest search."],
     ["Where can I review reservation terms?", `Review the <a href="https://${site.guestySiteUrl}/en/terms" data-analytics-event="booking_cta_click" data-analytics-label="faq_terms" data-analytics-location="faq">current Guesty terms</a> during your booking journey.`],
     ["How many guests does the home sleep?", "Up to six. There are three bedrooms with one king, one queen and two twin beds, plus two bathrooms."],
-    ["Are dogs allowed?", "Yes, one dog under 20 lb. A pet fee applies, and Guesty shows the current pet policy and fee before you book."],
+    ["Are dogs allowed?", "Yes, up to two dogs of any size. A pet fee applies, and Guesty shows the current pet policy and fee before you book."],
     ["Where is the home?", "On James Island, near Charleston and Folly Beach, South Carolina."],
     ["Why is the exact address not shown here?", "The public site protects the property’s precise location. Confirmed arrival information is shared through the reservation process."],
     ["Are the photographs real?", "Yes. Every property photograph on this site is a real image of Central Island Home. The only AI-generated imagery is the decorative ocean water and sand textures — and those are labeled in the maker's guide."],
