@@ -18,7 +18,7 @@ None open.
 | T2 | Save the Guesty booking site edits (name, About us, homepage text) | Jonathon | None | Not confirmed saved. If the editor tab was closed, they need to be entered again. |
 | T3 | Upload the booking site logo (PNG) and homepage photo in Guesty | Jonathon | T2, same editor | **Tracked in the "Guesty company logo upload" thread. Do not duplicate.** Guesty does not display the SVG. |
 | T4 | Match the Guesty listing to the website: 6 guests, no air mattresses, up to two dogs of any size | Jonathon | None | Guesty was last seen at 8 guests. The drafted About us text already says "up to two dogs". A guest could book on the wrong terms. |
-| T5 | Turn on booking-click tracking | Jonathon creates the GA4 property, Claude verifies | GA4 measurement ID | `GA_MEASUREMENT_ID` is not among the Vercel project's variables. Without it, `trackAnalyticsEvent` sends nothing, so "Book" clicks are not counted. |
+| T5 | Check that booking clicks arrive in the existing Google Analytics property (`G-EDRC2PY6R2`) | Claude checks the site, Jonathon checks the Realtime report | None | The Google tag is on the live site and page visits are arriving (2027-01-01). `booking_cta_click` events have not been confirmed, so clicks could be going uncounted. Do not create another property. |
 | T7 | Close or merge PRs #2, #4 and #5 | Jonathon approves | None | See [Open pull requests](#open-pull-requests). Merging an old one could undo newer work. |
 | T8 | Run `/site-audit` on the live site and the Guesty handoff | Claude | T2 to T4 for the final pass | Production was not checked in the 2026-12-22 review. Cloud sessions can open both sites since 2027-01-01. |
 

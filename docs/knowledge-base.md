@@ -16,7 +16,7 @@ Three bedrooms (one king, one queen, two twin beds), two baths, six guests, up t
 
 ## Gotchas
 - **Two logos in Guesty.** The account logo and the booking website logo are separate settings. The booking website needs a PNG.
-- **Analytics.** Vercel's script counts page views. Booking clicks are only sent when `GA_MEASUREMENT_ID` is set at build time.
+- **Analytics.** Google Analytics is live as `G-EDRC2PY6R2` (seen in the live page on 2027-01-01). Do not create a second property. The ID comes from `GA_MEASUREMENT_ID` when the site is built, so a build without it, such as a local one, sends nothing to Google. `Book` links send `booking_cta_click`, but searches inside the Guesty widget are not tracked by our code. Vercel's script counts page views separately.
 - **Cloud sessions can open the live site and the Guesty booking site** since 2027-01-01, when both were added to the cloud environment's allowed domains. Keep checks read-only.
 - **The guestbook does not save anything,** by design. The page says so.
 - **`npm run verify` checks page structure only.** It does not test the widget or live links.

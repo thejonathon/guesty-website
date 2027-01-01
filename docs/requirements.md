@@ -14,7 +14,7 @@ What the site must do. Agent working rules are in [AGENTS.md](../AGENTS.md).
 ## Owner
 | ID | Requirement | Status on 2026-12-22 |
 |---|---|---|
-| R6 | See how many visitors click through to book | Not met (T5) |
+| R6 | See how many visitors click through to book | Google Analytics is live. Booking-click events not confirmed (T5) |
 | R7 | Approve every production change | Followed by convention, not enforced (T10) |
 | R8 | Restore an earlier version | Documented in [recovery.md](recovery.md) |
 
