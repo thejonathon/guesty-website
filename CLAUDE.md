@@ -22,13 +22,7 @@
 - `npm run audit:browser` — runs Playwright + Axe audit against `BASE_URL` (defaults to `http://localhost:3000`).
 - `npm start` — serves `dist/` locally on port `3000`.
 
-### Guardrails for Scheduled Tasks / Cloud Routines
-- Always create a feature branch off `main` and open a Pull Request for code changes. Never push directly to `main`, never force-push, and never deploy to production without explicit user approval.
-- Never commit `dist/`, `.env*`, `.vercel/`, `.claude/settings.local.json`, or personal local files.
-- Keep live checks against `https://centralislandhome.com` and `https://jtaylormade.guestybookings.com` strictly read-only — never submit booking forms or modify live Guesty data.
+### Scheduled tasks and cloud sessions
+- The rules and handoff steps in `AGENTS.md` apply here too.
 - Use `/site-audit` (`.claude/commands/site-audit.md`) for recurring health and handoff audits.
-
-### Cross-Agent Handoff (Antigravity ↔ Claude Code)
-- **Start:** Read `docs/HANDOFF.md`, run `git fetch origin && git log -n 5 --oneline`, and check open PRs (`gh pr list --state open`) so you see work from Antigravity, local Claude Code, Claude Code Cloud (`Central Island Home`), and Claude Duet (`#centralislandhomecom`). If running locally, also read `D:\Development\_context\HANDOFF.md` (`/mnt/d/Development/_context/HANDOFF.md`).
-- **End:** Prepend a short, verified entry (newest first: date, agent, branch/PR, what changed, what's left, next agent) to `docs/HANDOFF.md` on your feature branch / PR description. If running locally, also append to `D:\Development\_context\HANDOFF.md`.
-- **Hygiene:** Never write secrets, API keys, tokens, `.env*` values, or personal local files into `docs/HANDOFF.md`.
+- Cloud sessions cannot read files on Jonathon's computer. Anything they need must be pushed to GitHub.
