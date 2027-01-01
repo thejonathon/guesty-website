@@ -1,5 +1,15 @@
 # Analytics rollout plan for Central Island Home (GuestyWebsite)
 
+## Current state (2027-01-01)
+
+Google Analytics is already set up and live. Do not create another property.
+
+- The live site uses Measurement ID `G-EDRC2PY6R2` (web stream "Central Island Home Site", in the Analytics account "CentralIslandHome").
+- **Decision:** keep this original property because it already receives the site's visits. A duplicate, `G-W2V85YS168`, was created by mistake on 2027-01-01 and moved to Trash the same day. Google deletes it permanently on 2027-02-05.
+- The duplicate had also been added to the site's Google tag. It was removed by publishing version 3 of the tag container. To undo that, republish version 2 under Tag Manager > Versions.
+- **Checked:** a visit to the live home page appeared in the original property's Realtime report. After version 3 was published, the page sent its visit to `G-EDRC2PY6R2` only.
+- **Not checked:** that booking-click and contact-form events arrive in the reports.
+
 ## Decision and implementation path
 
 Goal: traffic + behavior reporting using free/Google-native tooling with minimal runtime overhead.
