@@ -329,34 +329,12 @@ function contactSection() {
       <header>
         <p class="eyebrow">Get in Touch</p>
         <h2 id="contact-title">Have questions about your stay?</h2>
-        <p>Send us a message and we’ll get back to you promptly.</p>
+        <p>Include your dates and number of guests if you have them.</p>
       </header>
-      <form class="contact-form" id="contact-form" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="contact-name">Name *</label>
-            <input type="text" id="contact-name" name="name" required placeholder="Your full name" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="contact-email">Email *</label>
-            <input type="email" id="contact-email" name="email" required placeholder="you@example.com" autocomplete="email">
-          </div>
-        </div>
-        <div class="field">
-          <label for="contact-phone">Phone Number</label>
-          <input type="tel" id="contact-phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel">
-        </div>
-        <div class="field">
-          <label for="contact-message">Message *</label>
-          <textarea id="contact-message" name="message" required placeholder="Tell us about your upcoming trip or ask any questions..."></textarea>
-        </div>
-        <div class="field captcha-box">
-          <label for="contact-captcha">Security Challenge: <strong id="captcha-question">5 + 3 = ?</strong> *</label>
-          <input type="text" id="contact-captcha" name="captcha" required placeholder="Answer" autocomplete="off">
-        </div>
-        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-        <button type="submit" class="button button-coral">Send Message</button>
-      </form>
+      <div class="contact-email">
+        <a class="button button-coral" href="mailto:${site.email}?subject=${encodeURIComponent(`Question about ${site.name}`)}" data-analytics-event="contact_email_click" data-analytics-label="contact_email" data-analytics-location="contact">Email the host</a>
+        <p>Or write to <a href="mailto:${site.email}">${site.email}</a> from any email account.</p>
+      </div>
     </div>
   </section>`;
 }

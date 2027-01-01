@@ -1,6 +1,6 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { generated, pages, photos } from "../src/content.mjs";
+import { generated, pages, photos, site } from "../src/content.mjs";
 
 const routes = Object.values(pages).map((p) => `${p.path.slice(1)}index.html`);
 const failures = [];
@@ -18,6 +18,10 @@ for (const route of routes) {
     if (!/width="\d+"/.test(img[1]) || !/height="\d+"/.test(img[1])) failures.push(`${route}: image missing dimensions`);
   }
 }
+const contactHtml = await readFile(join("dist", "contact", "index.html"), "utf8").catch(() => "");
+const contactMain = contactHtml.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+if (!contactMain.includes(`href="mailto:${site.email}`)) failures.push("contact/index.html: missing email link");
+if (/<form/.test(contactMain)) failures.push("contact/index.html: has a form, but the site has no backend to receive it");
 for (const required of ["assets/styles.css", "assets/main.js", "assets/ocean.js", "robots.txt", "sitemap.xml", "assets/fonts/fraunces.woff2", "assets/fonts/fraunces-italic.woff2", "assets/fonts/manrope.woff2"]) {
   try { await access(join("dist", required)); } catch { failures.push(`${required}: missing`); }
 }

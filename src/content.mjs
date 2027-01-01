@@ -96,10 +96,10 @@ export const pages = {
   contact: {
     path: "/contact/",
     title: "Contact the Host | Central Island Home, James Island SC",
-    description: "Questions about a stay at Central Island Home on James Island, Charleston? Message the host directly before or after you book.",
+    description: "Questions about a stay at Central Island Home on James Island, Charleston? Email the host directly before or after you book.",
     eyebrow: "Get in Touch",
     heading: "Questions about your upcoming trip?",
-    intro: "Send a direct message below. Submissions are saved to our direct reservations database.",
+    intro: "Email the host directly, before or after you book.",
   },
   thingsToDo: {
     path: "/things-to-do-james-island/",

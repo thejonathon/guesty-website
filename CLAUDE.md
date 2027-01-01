@@ -13,7 +13,7 @@
   - `src/content.mjs` — site metadata, approved photo list, and page copy
   - `src/templates.mjs` — HTML templates for all routes
   - `src/styles.css` — styling
-  - `src/main.js` — gallery rail, Guesty search widget loader, analytics events, contact form
+  - `src/main.js` — gallery rail, Guesty search widget loader, analytics events
   - `src/ocean.js` — WebGL ocean canvas
 - No backend or database: Guesty owns availability, pricing, terms, payment, and reservation completion.
 

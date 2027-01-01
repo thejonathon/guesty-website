@@ -58,7 +58,7 @@ Copy this into the pull request description:
 
 ## Why it works this way
 
-Proposed 2027-01-01, accepted when its pull request merges.
+Accepted 2027-01-01, when Jonathon had PR #14 merged. Also listed in [decisions.md](decisions.md).
 
 - **Reason:** The steps were only in `CLAUDE.md` and `GEMINI.md`, which Codex does not read. A log entry on an unmerged branch was also invisible to the other tools, and entries added on two branches conflicted (pull requests 12 and 13).
 - **Not chosen:** A log entry for every pull request (conflicts), or an automated handoff (more to maintain than one pasted sentence).
@@ -67,9 +67,7 @@ Proposed 2027-01-01, accepted when its pull request merges.
 Sessions on Jonathon's computer can still add to `D:\Development\_context\HANDOFF.md`, but the other tools cannot rely on it.
 
 ## Open items
-- **Guesty Admin — Booking website header logo:** Upload one of the transparent wide PNGs (`output/logos/central-island-home-logo-{a,b,c}-wide.png`, generated locally, gitignored) under **Channels → Booking website → `⋮` → Edit Booking Website → General settings → Upload your company's logo**, then **Save**. (Guesty's booking website logo is separate from the Account company logo and requires PNG; the old SVG returns HTTP 404.)
-- **Guesty Admin — Listing facts sync:** Update max guests `8 → 6`, remove `"2 Air mattresss"`, and align pet policy to **up to 2 dogs, any size** (Jonathon, 2026-12-29; `centralislandhome.com` updated on `fix/pet-policy-two-dogs`). Check Vrbo and Airbnb show the same after the Guesty change.
-- **Scheduled `/site-audit`:** Add the weekly read-only `/site-audit` Scheduled Task in Claude Duet `#centralislandhomecom` (or Claude Code Scheduled) targeting `thejonathon/guesty-website` (`main`).
+Open work is tracked in [TODO.md](../TODO.md), including the Guesty updates and the weekly audit that used to be listed here.
 - **Optional WSL `gh` auth:** Grant **Pull requests: Read & write** and **Contents: Read & write** on `thejonathon/guesty-website` to the WSL fine-grained PAT if WSL agents need to open PRs directly (Windows `gh` CLI is already authenticated).
 
 ## Log (newest first)
@@ -77,6 +75,8 @@ Sessions on Jonathon's computer can still add to `D:\Development\_context\HANDOF
 Only for work that has no pull request. Entries before 2027 also cover pull requests.
 
 - **2026-12-31 | Claude Duet | `fix/pet-policy-two-dogs`:** Pet policy copy changed from one dog under 20 lb to up to two dogs of any size (Jonathon, 2026-12-29) on the pet guide (meta + intro + policy card), location page "With your dog" card, FAQ answer and `/site-audit` checklist. Guest limit already reads six everywhere; no change. Pet fee stays "Guesty shows the fee", no amount. **Next:** Jonathon merges; Guesty listing still needs 6 guests and the two-dog rule (open item above). PR #12 also says "1 dog under 20 lb" in `TODO.md` T4 and `docs/knowledge-base.md`; fix there before or after merge.
+
+- **2026-12-22 | Claude Code Cloud | `claude/project-thread-ib8dpg`:** Added `TODO.md` (prioritized backlog) and seeded `docs/decisions.md`, `docs/requirements.md`, `docs/workflows.md` and `docs/knowledge-base.md`. Moved the open items above into `TODO.md`. Replaced the contact form, which never sent messages, with an email button (T1, chosen by Jonathon). `npm run verify` passed (12 routes). The live site was not checked, because cloud sessions cannot reach it. **Next:** Jonathon reviews and merges PR #12, then answers the questions in `TODO.md`.
 
 - **2026-12-21 | Antigravity | `chore/cross-agent-handoff`:** Added this in-repo `docs/HANDOFF.md`, created repo-level `GEMINI.md` (`@AGENTS.md` + handoff protocol), and added the Cross-Agent Handoff section to `CLAUDE.md` so Antigravity, local Claude Code, Claude Code Cloud, and Claude Duet share one handoff trail. Prior verified work on `2026-12-21`: generated 3 pure-vector SVGs + 3 transparent `3×` retina wide PNGs (`192px` tall) in gitignored `output/logos/`; granted the `@thejonathon` Claude GitHub App access to `thejonathon/guesty-website`; created & pinned the `Central Island Home` Claude Code Project (`https://claude.ai/code/project/chan_012crW6Y175rCSsdgcfwCGnY`). **Next:** Jonathon reviews & merges this PR, finishes the Guesty Admin updates above, and adds the weekly `/site-audit` task.
 
