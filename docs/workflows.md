@@ -7,7 +7,7 @@
 4. For visible changes, run `npm start`, then `npm run audit:browser` in a second terminal.
 5. Open a PR. Vercel builds a preview for it.
 6. Jonathon reviews the preview and approves. **Merging to `main` publishes to the live site.**
-7. Move the item to Done and add a handoff entry.
+7. Move the item to Done and update the `## Handoff` note in the pull request. See [HANDOFF.md](HANDOFF.md).
 
 ## Keep the backlog
 - Add new work to `TODO.md` with a priority, owner and dependency. Do not start a second list.

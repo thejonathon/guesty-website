@@ -1,24 +1,80 @@
 # Central Island Home — Cross-Agent Handoff
 
-Shared handoff log for **every** agent working on `thejonathon/guesty-website`:
-- **Antigravity** (Windows local)
-- **Claude Code** (local WSL / VS Code)
-- **Claude Code Cloud** (`Central Island Home` project: `https://claude.ai/code/project/chan_012crW6Y175rCSsdgcfwCGnY`)
-- **Claude Duet** (`Websites → #centralislandhomecom`)
+How work passes between Claude (cloud, local and Duet), Antigravity and Codex on `thejonathon/guesty-website`. The short rules every tool loads are in [AGENTS.md](../AGENTS.md).
 
-Cloud sessions cannot read `D:\Development\_context\HANDOFF.md`, so this in-repo file (plus GitHub branches/PRs) is the shared source of truth between local and cloud work.
+## How it works
 
-## Protocol
-1. **Start:** Read this file, run `git fetch origin && git log -n 5 --oneline`, and check open PRs (`gh pr list --state open`). Local sessions also read `D:\Development\_context\HANDOFF.md` (`/mnt/d/Development/_context/HANDOFF.md`).
-2. **Work:** Always use a feature branch off `main`. Never push directly to `main`, never force-push, and never deploy to production without explicit user approval.
-3. **End:** Prepend one short entry to the **Log** below (newest first) on your feature branch / PR: date, agent, branch/PR, what changed (verified), what's left, and who picks it up next. Local sessions also append to `D:\Development\_context\HANDOFF.md`.
-4. **Never write secrets here:** No API keys, tokens, `.env*` values, credentials, or personal/untracked local files.
+Nothing passes between the tools automatically. Each one pushes its work and a note to GitHub, and Jonathon tells the next tool to pick it up.
+
+| Step | Who | What happens |
+|---|---|---|
+| 1. Claim | Tool A | Branches from `origin/main`, makes a first commit, and opens a draft pull request. |
+| 2. Work | Tool A | Is the only tool changing that branch. |
+| 3. Hand over | Tool A | Pushes everything and updates the `## Handoff` note in the pull request description. |
+| 4. Switch | Jonathon | Pastes the sentence below into Tool B. |
+| 5. Pick up | Tool B | Checks out the branch, reads the note, runs `npm run verify`, then changes `Working now` to its own name. |
+| 6. Finish | Tool B | Marks the pull request ready. Jonathon reviews the preview and decides whether to merge. |
+
+Sentence for Jonathon to paste, with the real number:
+
+```
+Pick up pull request #NUMBER in thejonathon/guesty-website. Follow the handoff steps in AGENTS.md.
+```
+
+## Handoff note
+
+Copy this into the pull request description:
+
+```markdown
+## Handoff
+- Working now: Claude | Antigravity | Codex | nobody
+- Next: Claude | Antigravity | Codex | Jonathon, and the one thing to do
+- Changed:
+- Tested: what was run and the result, and what was not tested
+- Left to do:
+- Risks or open questions:
+```
+
+## Which tool for what
+
+**Assumption, not yet confirmed by Jonathon.** Any tool can do any task. This is only a default.
+
+| Tool | Default work |
+|---|---|
+| Claude | Planning, research, documentation, site audits, and changes made while Jonathon is away from the computer |
+| Antigravity | Visual and layout work on Jonathon's computer, checked in a browser |
+| Codex | Small, clearly described fixes, and a second review of another tool's pull request |
+
+## When something is off
+
+| Situation | What to do |
+|---|---|
+| The note and the code disagree | Trust the code, then correct the note. |
+| A tool stopped without a note | Read the commits and the diff, write the missing note, then continue. |
+| Two tools changed the same thing | Stop. Jonathon picks one pull request to keep. |
+| The tool cannot edit pull requests | Put the same note in the last commit message and push. |
+| The work has no pull request, such as a Guesty setting | Add a short entry to the log below. |
+| A tool does not seem to know these rules | Pull the latest `main` and start a new session. |
+
+## Why it works this way
+
+Accepted 2027-01-01, when Jonathon had PR #14 merged. Also listed in [decisions.md](decisions.md).
+
+- **Reason:** The steps were only in `CLAUDE.md` and `GEMINI.md`, which Codex does not read. A log entry on an unmerged branch was also invisible to the other tools, and entries added on two branches conflicted (pull requests 12 and 13).
+- **Not chosen:** A log entry for every pull request (conflicts), or an automated handoff (more to maintain than one pasted sentence).
+- **Tradeoff:** Jonathon starts each switch by hand, and the notes live on GitHub rather than in a file.
+
+Sessions on Jonathon's computer can still add to `D:\Development\_context\HANDOFF.md`, but the other tools cannot rely on it.
 
 ## Open items
 Open work is tracked in [TODO.md](../TODO.md), including the Guesty updates and the weekly audit that used to be listed here.
 - **Optional WSL `gh` auth:** Grant **Pull requests: Read & write** and **Contents: Read & write** on `thejonathon/guesty-website` to the WSL fine-grained PAT if WSL agents need to open PRs directly (Windows `gh` CLI is already authenticated).
 
 ## Log (newest first)
+
+Only for work that has no pull request. Entries before 2027 also cover pull requests.
+
+- **2026-12-31 | Claude Duet | `fix/pet-policy-two-dogs`:** Pet policy copy changed from one dog under 20 lb to up to two dogs of any size (Jonathon, 2026-12-29) on the pet guide (meta + intro + policy card), location page "With your dog" card, FAQ answer and `/site-audit` checklist. Guest limit already reads six everywhere; no change. Pet fee stays "Guesty shows the fee", no amount. **Next:** Jonathon merges; Guesty listing still needs 6 guests and the two-dog rule (open item above). PR #12 also says "1 dog under 20 lb" in `TODO.md` T4 and `docs/knowledge-base.md`; fix there before or after merge.
 
 - **2026-12-22 | Claude Code Cloud | `claude/project-thread-ib8dpg`:** Added `TODO.md` (prioritized backlog) and seeded `docs/decisions.md`, `docs/requirements.md`, `docs/workflows.md` and `docs/knowledge-base.md`. Moved the open items above into `TODO.md`. Replaced the contact form, which never sent messages, with an email button (T1, chosen by Jonathon). `npm run verify` passed (12 routes). The live site was not checked, because cloud sessions cannot reach it. **Next:** Jonathon reviews and merges PR #12, then answers the questions in `TODO.md`.
 

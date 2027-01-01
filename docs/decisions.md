@@ -2,6 +2,11 @@
 
 Newest first. Add an entry when a choice would otherwise be questioned again. Entries marked *recorded later* were written on 2026-12-22 from the repository and earlier notes.
 
+## 2027-01-01: Hand work over through the pull request (PR #14)
+- **Status:** Accepted by Jonathon. Which tool does which work is still an assumption.
+- **Why:** Codex reads only `AGENTS.md`, and log entries on unmerged branches were invisible to other tools and caused conflicts.
+- **Tradeoff:** Jonathon starts each switch by hand. Steps and options not chosen are in [HANDOFF.md](HANDOFF.md).
+
 ## 2026-12-22: Replace the contact form with an email link
 - **Status:** Accepted by Jonathon.
 - **Why:** The form reported success but only stored messages in the visitor's browser. An email link needs no backend or new account.
@@ -20,7 +25,7 @@ Newest first. Add an entry when a choice would otherwise be questioned again. En
 - **Tradeoff:** Guests search on our site but see results and pay on Guesty's site, so that site's branding matters.
 
 ## 2026-12-21: One in-repo handoff log for all agents (PR #11)
-- **Status:** Accepted, *recorded later*.
+- **Status:** Replaced on 2027-01-01 by the PR #14 decision, *recorded later*.
 - **Why:** Cloud sessions cannot read files on Jonathon's computer.
 - **Tradeoff:** The log is public, so it cannot hold anything private.
 

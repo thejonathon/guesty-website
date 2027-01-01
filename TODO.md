@@ -17,11 +17,10 @@ None open.
 |---|---|---|---|---|
 | T2 | Save the Guesty booking site edits (name, About us, homepage text) | Jonathon | None | Not confirmed saved. If the editor tab was closed, they need to be entered again. |
 | T3 | Upload the booking site logo (PNG) and homepage photo in Guesty | Jonathon | T2, same editor | **Tracked in the "Guesty company logo upload" thread. Do not duplicate.** Guesty does not display the SVG. |
-| T4 | Match the Guesty listing to the website: 6 guests, no air mattresses, 1 dog under 20 lb | Jonathon | None | Guesty was last seen at 8 guests. The drafted About us text says "up to two dogs" and needs the same fix. A guest could book on the wrong terms. |
+| T4 | Match the Guesty listing to the website: 6 guests, no air mattresses, up to two dogs of any size | Jonathon | None | Guesty was last seen at 8 guests. The drafted About us text already says "up to two dogs". A guest could book on the wrong terms. |
 | T5 | Turn on booking-click tracking | Jonathon creates the GA4 property, Claude verifies | GA4 measurement ID | `GA_MEASUREMENT_ID` is not among the Vercel project's variables. Without it, `trackAnalyticsEvent` sends nothing, so "Book" clicks are not counted. |
-| T6 | Check that `www.centralislandhome.com` works | Claude checks from Jonathon's computer, Jonathon changes DNS if needed | None | Only the bare domain is attached to the Vercel project. The `www` address may fail. |
 | T7 | Close or merge PRs #2, #4 and #5 | Jonathon approves | None | See [Open pull requests](#open-pull-requests). Merging an old one could undo newer work. |
-| T8 | Run `/site-audit` on the live site and the Guesty handoff | Claude, from Jonathon's computer | T2 to T4 for the final pass | Cloud sessions cannot open either site, so production has not been checked in this review. |
+| T8 | Run `/site-audit` on the live site and the Guesty handoff | Claude | T2 to T4 for the final pass | Production was not checked in the 2026-12-22 review. Cloud sessions can open both sites since 2027-01-01. |
 
 ## P2
 
@@ -49,7 +48,7 @@ None open.
 |---|---|---|
 | [#2 Water background on every page](https://github.com/thejonathon/guesty-website/pull/2) | Conflicts with `main` | Close. `main` already shows the sea on every page. |
 | [#4 Vercel Web Analytics](https://github.com/thejonathon/guesty-website/pull/4) | Merges cleanly | Close. `main` already loads Vercel's analytics script on Vercel builds, so merging would load it twice. |
-| [#5 Shared agent instructions](https://github.com/thejonathon/guesty-website/pull/5) | Conflicts with `main` | Close. PRs #8 and #11 cover the shared instructions and handoff log. Its tool-selection rules can be copied over if wanted. |
+| [#5 Shared agent instructions](https://github.com/thejonathon/guesty-website/pull/5) | Conflicts with `main` | Close. PRs #8, #11 and #14 cover the shared instructions and handoff process. Its tool-selection rules can be copied over if wanted. |
 
 ## Questions for Jonathon
 
@@ -58,12 +57,13 @@ None open.
 
 ## Suggested order
 
-T2, T3 and T4 in one Guesty sitting, followed by T7, T5, T6 and T8. Do T9 before the other code work so each later change is checked automatically.
+T2, T3 and T4 in one Guesty sitting, followed by T7, T5 and T8. Do T9 before the other code work so each later change is checked automatically.
 
 ## Done
 
 | ID | To-do | Finished |
 |---|---|---|
 | T1 | Stop the contact form losing messages. Replaced with an email button. | 2026-12-22, [PR #12](https://github.com/thejonathon/guesty-website/pull/12), live once merged |
+| T6 | Check that `www.centralislandhome.com` works. It redirects to the main address. | 2027-01-01, checked in [PR #12](https://github.com/thejonathon/guesty-website/pull/12) |
 
 Work before 2026-12-22 is in the [handoff log](docs/HANDOFF.md).

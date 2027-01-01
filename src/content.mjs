@@ -120,10 +120,10 @@ export const pages = {
   petFriendly: {
     path: "/pet-friendly-charleston/",
     title: "Charleston With Dogs: Parks & Beaches | Central Island Home",
-    description: "Bringing your dog to Charleston? Dog parks near James Island, Folly Beach dog rules by season, places dogs can't go, and our one-dog policy.",
+    description: "Bringing your dog to Charleston? Dog parks near James Island, Folly Beach dog rules by season, places dogs can't go, and our two-dog policy.",
     eyebrow: "Area guide · With your dog",
     heading: "Charleston with your dog.",
-    intro: "Central Island Home welcomes one dog under 20 lb. Here is where your dog can run, where it can walk on a leash, and where it has to stay home.",
+    intro: "Central Island Home welcomes up to two dogs of any size. Here is where your dog can run, where it can walk on a leash, and where it has to stay home.",
   },
   remoteWork: {
     path: "/remote-work-charleston/",
@@ -150,7 +150,7 @@ export const areaGuides = {
     ["Coming back sandy", "The house has an outdoor shower for rinsing off the beach before you head inside."],
   ],
   petFriendly: [
-    ["Our dog policy", "One dog under 20 lb is welcome. A pet fee applies, and Guesty shows the current pet policy and fee before you book."],
+    ["Our dog policy", "Up to two dogs of any size are welcome. A pet fee applies, and Guesty shows the current pet policy and fee before you book."],
     ["Dog parks", "Charleston County Parks has designated dog parks at James Island County Park, Wannamaker County Park in North Charleston and Palmetto Islands County Park. Everywhere else in those parks, dogs stay on a leash."],
     ["Folly Beach", "Dogs can walk the beach on a leash, except from 10 a.m. to 6 p.m. between May 1 and September 30. The cooler months are the best time to bring them."],
     ["Places dogs can't go", "Pets are not allowed at Lighthouse Inlet Heritage Preserve, McLeod Plantation Historic Site, Caw Caw Interpretive Center or on the Folly Beach Pier."],

@@ -12,11 +12,11 @@ Facts that are easy to get wrong. Checked on 2026-12-22 unless noted.
 | Guestbook, gallery, widget loader, tracking | `src/main.js` |
 
 ## Property facts used on the site
-Three bedrooms (one king, one queen, two twin beds), two baths, six guests, one dog under 20 lb with a fee, James Island. Guesty must match (T4).
+Three bedrooms (one king, one queen, two twin beds), two baths, six guests, up to two dogs of any size with a fee, James Island. Guesty must match (T4).
 
 ## Gotchas
 - **Two logos in Guesty.** The account logo and the booking website logo are separate settings. The booking website needs a PNG.
 - **Analytics.** Vercel's script counts page views. Booking clicks are only sent when `GA_MEASUREMENT_ID` is set at build time.
-- **Cloud sessions cannot open the live site or Guesty.** Use Jonathon's computer for live checks.
+- **Cloud sessions can open the live site and the Guesty booking site** since 2027-01-01, when both were added to the cloud environment's allowed domains. Keep checks read-only.
 - **The guestbook does not save anything,** by design. The page says so.
 - **`npm run verify` checks page structure only.** It does not test the widget or live links.
